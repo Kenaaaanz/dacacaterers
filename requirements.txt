@@ -5,3 +5,4 @@ Pillow>=10.0
 python-dotenv>=1.0
 psycopg2
 dj_database_url
+gunicorn
