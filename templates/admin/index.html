@@ -1,0 +1,73 @@
+{% extends "admin/base.html" %}
+{% load i18n unfold %}
+
+{% block title %}Daca Caterers · Dashboard{% endblock %}
+
+{% block content %}
+<div class="daca-dashboard">
+  <div class="daca-dashboard-heading">
+    <div>
+      <span class="daca-eyebrow">YOUR HOSPITALITY, AT A GLANCE</span>
+      <h1>Good morning, {{ request.user.get_short_name|default:request.user.username }}.</h1>
+      <p>Here is what is happening across Daca Caterers.</p>
+    </div>
+    <a class="daca-primary-link" href="/">View your website <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <section class="daca-status-grid" aria-label="Website status">
+    {% for card in daca_dashboard.status_cards %}
+      <a class="daca-status-card daca-status-{{ card.tone }}" href="{{ card.href }}">
+        <span class="daca-status-icon material-symbols-outlined" aria-hidden="true">{{ card.icon }}</span>
+        <span class="daca-status-value">{{ card.value }}</span>
+        <span class="daca-status-label">{{ card.label }}</span>
+        <span class="daca-status-detail">{{ card.detail }}</span>
+        <span class="daca-status-arrow" aria-hidden="true">↗</span>
+      </a>
+    {% endfor %}
+  </section>
+
+  <div class="daca-chart-heading">
+    <div>
+      <span class="daca-eyebrow">THE BIGGER PICTURE</span>
+      <h2>Activity &amp; insights</h2>
+    </div>
+    <span class="daca-chart-period">PAST 12 MONTHS · UPDATED LIVE</span>
+  </div>
+
+  <section class="daca-chart-grid" aria-label="Website activity charts">
+    {% for chart in daca_dashboard.charts %}
+      <article class="daca-chart-card">
+        <div class="daca-chart-copy">
+          <div>
+            <h3>{{ chart.title }}</h3>
+            <p>{{ chart.description }}</p>
+          </div>
+          <span class="daca-chart-mark" aria-hidden="true">D</span>
+        </div>
+        <div class="daca-chart-canvas">
+          {% if chart.kind == "bar" %}
+            {% component "unfold/components/chart/bar.html" with data=chart.data height="220" %}{% endcomponent %}
+          {% else %}
+            {% component "unfold/components/chart/line.html" with data=chart.data height="220" %}{% endcomponent %}
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+
+  <section class="daca-apps-section">
+    <div class="daca-chart-heading">
+      <div>
+        <span class="daca-eyebrow">YOUR ADMINISTRATION</span>
+        <h2>Content &amp; management</h2>
+      </div>
+    </div>
+    <div class="flex flex-col lg:flex-row lg:gap-8">
+      <div class="grow">
+        {% include "unfold/helpers/app_list_default.html" %}
+      </div>
+      {% include "unfold/helpers/history.html" %}
+    </div>
+  </section>
+</div>
+{% endblock %}

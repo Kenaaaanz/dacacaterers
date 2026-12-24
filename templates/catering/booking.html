@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Plan your occasion — {{ site.brand_name }}{% endblock %}
+{% block content %}
+<section class="page-hero page-hero-booking"><div class="page-hero-shade"></div><div class="page-hero-content"><span class="eyebrow eyebrow-light">TELL US A LITTLE ABOUT IT</span><h1>Let's make room<br>for <em>something lovely.</em></h1></div><span class="page-hero-index">PLAN YOUR OCCASION / 06</span></section>
+<section class="section-wrap booking-layout">
+  <aside class="booking-aside"><span class="eyebrow accent">A FIRST CONVERSATION</span><h2>Every good occasion<br>starts <em>somewhere.</em></h2><p>{{ site.booking_note }}</p><div class="booking-note"><span class="note-mark">D</span><p>No two occasions are alike. This is just a starting point — we will shape the details together.</p></div><a class="text-link" href="https://wa.me/{{ site.whatsapp_number }}?text=Hello%20Daca%20Caterers%2C%20I%27d%20like%20to%20talk%20about%20an%20event." target="_blank" rel="noopener">Rather chat on WhatsApp? <span>↗</span></a></aside>
+  <div class="form-panel"><span class="eyebrow accent">YOUR BOOKING REQUEST</span><h2>Tell us about <em>your day.</em></h2><p class="form-intro">Sending a request does not confirm a booking. We will check the date and come back to you personally.</p>
+    <form method="post" class="inquiry-form">{% csrf_token %}
+      {% for field in form %}
+        <div class="form-field {% if field.errors %}has-error{% endif %}">
+          <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required-mark">*</span>{% endif %}</label>
+          {{ field }}
+          {% if field.help_text %}<small class="field-help">{{ field.help_text }}</small>{% endif %}
+          {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+        </div>
+      {% endfor %}
+      <button class="button button-dark" type="submit">Send a booking request <span>↗</span></button>
+    </form>
+  </div>
+</section>
+{% endblock %}

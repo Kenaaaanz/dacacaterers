@@ -1,0 +1,222 @@
+.daca-dashboard {
+  --daca-wine: #64232e;
+  --daca-ink: #302628;
+  --daca-muted: #817a75;
+  --daca-pearl: #f7f5f1;
+}
+
+.daca-dashboard-heading,
+.daca-chart-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.daca-dashboard-heading {
+  padding: 18px 0 25px;
+  border-bottom: 1px solid #e8e4de;
+}
+
+.daca-eyebrow {
+  color: #806b6c;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .16em;
+}
+
+.daca-dashboard-heading h1,
+.daca-chart-heading h2 {
+  margin: 8px 0;
+  color: var(--daca-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 400;
+  letter-spacing: -.025em;
+}
+
+.daca-dashboard-heading p,
+.daca-chart-heading p {
+  margin: 0;
+  color: var(--daca-muted);
+  font-size: 13px;
+}
+
+.daca-primary-link {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 15px;
+  color: var(--daca-wine);
+  border: 1px solid #dfd6d3;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.daca-primary-link:hover {
+  color: white;
+  border-color: var(--daca-wine);
+  background: var(--daca-wine);
+}
+
+.daca-status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0 42px;
+}
+
+.daca-status-card {
+  position: relative;
+  min-height: 152px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 19px 20px;
+  overflow: hidden;
+  border: 1px solid #e9e5df;
+  border-radius: 7px;
+  background: #fffdfa;
+  box-shadow: 0 2px 6px #37272408;
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+
+.daca-status-card:hover {
+  transform: translateY(-2px);
+  border-color: #d3beb9;
+  box-shadow: 0 8px 22px #3727240d;
+}
+
+.daca-status-icon {
+  position: absolute;
+  top: 17px;
+  right: 18px;
+  font-size: 21px;
+}
+
+.daca-status-value {
+  color: var(--daca-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 36px;
+  line-height: 1.1;
+}
+
+.daca-status-label {
+  margin-top: 9px;
+  color: #393233;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.daca-status-detail {
+  margin-top: 5px;
+  color: var(--daca-muted);
+  font-size: 10px;
+}
+
+.daca-status-arrow {
+  position: absolute;
+  right: 18px;
+  bottom: 17px;
+  color: #938983;
+  font-size: 12px;
+}
+
+.daca-status-wine .daca-status-icon { color: var(--daca-wine); }
+.daca-status-amber .daca-status-icon { color: #a87539; }
+.daca-status-green .daca-status-icon { color: #52705c; }
+.daca-status-silver .daca-status-icon { color: #8d9291; }
+
+.daca-chart-heading {
+  align-items: flex-end;
+  margin: 0 0 17px;
+}
+
+.daca-chart-heading h2 {
+  margin-bottom: 0;
+  font-size: 26px;
+}
+
+.daca-chart-period {
+  padding-bottom: 4px;
+  color: #817a75;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+
+.daca-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.daca-chart-card {
+  min-width: 0;
+  padding: 19px 20px 14px;
+  border: 1px solid #e9e5df;
+  border-radius: 7px;
+  background: #fffdfa;
+  box-shadow: 0 2px 6px #37272408;
+}
+
+.daca-chart-copy {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.daca-chart-copy h3 {
+  margin: 0;
+  color: var(--daca-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.daca-chart-copy p {
+  margin: 5px 0 0;
+  color: var(--daca-muted);
+  font-size: 10px;
+}
+
+.daca-chart-mark {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--daca-wine);
+  border: 1px solid #e5dcda;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+}
+
+.daca-chart-canvas {
+  height: 220px;
+  margin-top: 14px;
+}
+
+.daca-apps-section {
+  margin-top: 42px;
+  padding-top: 27px;
+  border-top: 1px solid #e8e4de;
+}
+
+@media (max-width: 1000px) {
+  .daca-status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 650px) {
+  .daca-dashboard-heading,
+  .daca-chart-heading { align-items: flex-start; flex-direction: column; }
+  .daca-dashboard-heading { gap: 15px; }
+  .daca-chart-grid,
+  .daca-status-grid { grid-template-columns: 1fr; }
+  .daca-status-card { min-height: 135px; }
+  .daca-chart-period { padding-top: 5px; }
+}

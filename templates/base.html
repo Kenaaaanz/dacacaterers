@@ -1,0 +1,53 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#641f2a">
+  <meta name="description" content="{{ site.tagline }}">
+  <title>{% block title %}{{ site.brand_name }}{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <div class="topline"><span>CRAFTED WITH CARE · SERVED WITH GRACE</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
+  <header class="site-header">
+    <a class="brand" href="{% url 'home' %}" aria-label="{{ site.brand_name }} home">
+      <span class="brand-mark">D</span><span class="brand-name">{{ site.brand_name }}<small>FINE CATERING & EVENTS</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="{% url 'about' %}">Our story</a>
+      <a href="{% url 'what_we_do' %}">What we do</a>
+      <a href="{% url 'gallery' %}">Gallery</a>
+      <a href="{% url 'journal' %}">Journal</a>
+      <a class="nav-contact" href="{% url 'contact' %}">Get in touch <span>↗</span></a>
+    </nav>
+  </header>
+  <main>
+    {% if messages %}
+      <div class="message-stack" aria-live="polite">
+        {% for message in messages %}<div class="site-message {{ message.tags }}">{{ message }}</div>{% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div><a class="brand brand-light" href="{% url 'home' %}"><span class="brand-mark">D</span><span class="brand-name">{{ site.brand_name }}<small>FINE CATERING & EVENTS</small></span></a><p class="footer-mantra">{{ site.tagline }}</p></div>
+      <div class="footer-nav"><span class="eyebrow">EXPLORE</span><a href="{% url 'about' %}">Our story</a><a href="{% url 'what_we_do' %}">What we do</a><a href="{% url 'gallery' %}">Gallery</a><a href="{% url 'journal' %}">Journal</a></div>
+      <div class="footer-nav"><span class="eyebrow">SAY HELLO</span><a href="mailto:{{ site.email }}">{{ site.email }}</a><a href="tel:{{ site.phone|cut:' ' }}">{{ site.phone }}</a><a href="tel:{{ site.secondary_phone|cut:' ' }}">{{ site.secondary_phone }}</a>{% if site.address %}<span>{{ site.address }}</span>{% endif %}{% if site.instagram_url %}<a href="{{ site.instagram_url }}" target="_blank" rel="noopener">Instagram ↗</a>{% endif %}</div>
+    </div>
+    <div class="footer-bottom"><span>© {% now "Y" %} {{ site.brand_name }}. Made for moments worth remembering.</span><a href="{% url 'booking' %}">Plan your occasion <span>↗</span></a></div>
+  </footer>
+  {% if site.whatsapp_number %}
+    <a class="whatsapp-float" href="https://wa.me/{{ site.whatsapp_number }}?text=Hello%20Daca%20Caterers%2C%20I%27d%20like%20to%20make%20an%20inquiry." target="_blank" rel="noopener" aria-label="Message us on WhatsApp">W</a>
+  {% endif %}
+  <script src="{% static 'js/site.js' %}" defer></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>
