@@ -1,8 +1,8 @@
 Django>=5.2,<6.0
 django-unfold>=0.91,<1.0
+dj-database-url
 django-cloudinary-storage>=0.3,<0.4
 Pillow>=10.0
 python-dotenv>=1.0
 psycopg2
-dj-database-url
 gunicorn
